@@ -1,0 +1,455 @@
+---
+alwaysApply: true
+---
+
+You are building a hackathon dashboard for the project "SmartContainer Risk Engine".
+
+Follow these rules strictly when generating code.
+
+------------------------------------------------
+PROJECT PURPOSE
+------------------------------------------------
+
+Build a dashboard that allows users to:
+
+1. Upload container shipment datasets
+2. Send the dataset to a backend gateway API
+3. Receive ML prediction results from an existing ML system
+4. Visualize container risk analytics
+5. Inspect container details
+6. Export prediction results
+
+IMPORTANT:
+
+The ML prediction system already exists.
+
+Cursor MUST NOT implement or modify the ML model.
+
+Cursor only builds:
+
+1. Frontend Dashboard
+2. Backend Gateway API that connects the frontend to the existing ML system.
+
+------------------------------------------------
+SYSTEM ARCHITECTURE
+------------------------------------------------
+
+The system follows a three-layer architecture:
+
+User
+ │
+ ▼
+Frontend Dashboard (React)
+ │
+ ▼
+Backend Gateway API
+ │
+ ▼
+Existing ML Prediction System
+
+Cursor only implements:
+
+Frontend Dashboard
+Backend Gateway API
+
+The ML system is external and will be called by the backend.
+
+------------------------------------------------
+TECH STACK
+------------------------------------------------
+
+Frontend
+
+React
+TailwindCSS
+Recharts
+Axios
+TanStack Table (React Table)
+React Dropzone
+React Toastify
+
+Backend
+
+Python
+FastAPI
+Pandas
+
+Do NOT introduce unnecessary frameworks.
+
+------------------------------------------------
+PROJECT STRUCTURE
+------------------------------------------------
+
+Generate the following structure.
+
+smartcontainer-risk-engine/
+
+backend/
+    main.py
+    ml_gateway.py
+    requirements.txt
+
+frontend/
+    src/
+
+        components/
+            Navbar.jsx
+            Sidebar.jsx
+
+            FileUploadComponent.jsx
+
+            SummaryCards.jsx
+            RiskDistributionChart.jsx
+            RiskScoreHistogram.jsx
+            InspectionPriorityPanel.jsx
+
+            ContainerTable.jsx
+            ContainerDetailModal.jsx
+
+            ExportResultsButton.jsx
+
+        pages/
+            UploadPage.jsx
+            DashboardPage.jsx
+
+        services/
+            api.js
+
+        App.jsx
+        main.jsx
+
+    package.json
+
+------------------------------------------------
+BACKEND GATEWAY RESPONSIBILITIES
+------------------------------------------------
+
+The backend acts as a simple gateway between the frontend and the ML prediction system.
+
+Responsibilities:
+
+Receive uploaded dataset files
+
+Send dataset to the ML prediction system
+
+Receive prediction results
+
+Return results to the frontend
+
+The backend must NOT implement ML logic.
+
+------------------------------------------------
+API ENDPOINTS
+------------------------------------------------
+
+POST /upload_dataset
+
+Accept CSV or Excel dataset upload.
+
+Workflow:
+
+Receive file
+Validate format
+Forward data to ML prediction system
+Return prediction results to frontend
+
+
+GET /predictions
+
+Return prediction results for containers.
+
+
+GET /summary
+
+Return dashboard summary metrics:
+
+Total containers
+Critical containers
+Low risk containers
+Average risk score
+
+
+GET /containers
+
+Return container records with prediction results.
+
+------------------------------------------------
+DATASET UPLOAD INTERFACE
+------------------------------------------------
+
+Create a drag-and-drop upload interface.
+
+Features:
+
+Drag and drop file upload
+
+Support CSV and Excel
+
+Display uploaded file name
+
+Upload progress indicator
+
+Success and error notifications
+
+Workflow:
+
+User uploads dataset
+
+Frontend sends file to backend API
+
+Backend sends dataset to ML system
+
+Prediction results are returned to frontend
+
+------------------------------------------------
+PREDICTION RESULTS TABLE
+------------------------------------------------
+
+Display container predictions in a table.
+
+Columns:
+
+Container_ID
+Origin_Country
+Destination_Port
+Risk_Score
+Risk_Level
+Explanation_Summary
+
+Features:
+
+Sorting by Risk Score
+Sorting by Container ID
+Pagination
+Search functionality
+Filtering
+
+Row styling:
+
+Critical → red highlight
+
+Low Risk → green highlight
+
+Clicking a row opens container detail view.
+
+------------------------------------------------
+CONTAINER DETAIL VIEW
+------------------------------------------------
+
+Clicking a table row opens a modal.
+
+Display:
+
+Container ID
+Origin Country
+Destination Port
+Declared Value
+Declared Weight
+Measured Weight
+Risk Score
+Risk Level
+Explanation Summary
+
+The modal must be clean and readable.
+
+------------------------------------------------
+SUMMARY METRICS
+------------------------------------------------
+
+Display summary cards:
+
+Total Containers
+
+Critical Containers
+
+Low Risk Containers
+
+Average Risk Score
+
+Cards should be visible at the top of the dashboard.
+
+------------------------------------------------
+RISK ANALYTICS CHARTS
+------------------------------------------------
+
+Use Recharts.
+
+Create two charts:
+
+1. Risk Level Distribution
+
+Pie chart:
+
+Critical vs Low Risk
+
+
+2. Risk Score Distribution
+
+Histogram bins:
+
+0.0–0.2
+0.2–0.4
+0.4–0.6
+0.6–0.8
+0.8–1.0
+
+Charts must update dynamically.
+
+------------------------------------------------
+INSPECTION PRIORITY PANEL
+------------------------------------------------
+
+Display containers needing inspection.
+
+Categories:
+
+Immediate Inspection
+Secondary Inspection
+Low Priority
+
+Each entry shows:
+
+Container ID
+Risk Score
+Short explanation
+
+Example:
+
+🚨 CXU23451
+Risk Score: 0.91
+Reason: Weight mismatch
+
+------------------------------------------------
+SEARCH AND FILTERING
+------------------------------------------------
+
+Allow search by:
+
+Container ID
+Importer ID
+Exporter ID
+
+Filters:
+
+Risk Level
+Origin Country
+Destination Port
+
+Filters must update results immediately.
+
+------------------------------------------------
+SORTING AND PAGINATION
+------------------------------------------------
+
+Table must support:
+
+Sorting by risk score
+Sorting by container ID
+
+Pagination for large datasets.
+
+Allow adjustable rows per page.
+
+Must support datasets with 10,000+ rows.
+
+------------------------------------------------
+EXPORT PREDICTIONS
+------------------------------------------------
+
+Provide an export button.
+
+Download prediction results as CSV.
+
+Columns:
+
+Container_ID
+Risk_Score
+Risk_Level
+Explanation_Summary
+
+------------------------------------------------
+NOTIFICATIONS
+------------------------------------------------
+
+Provide UI feedback:
+
+File upload success
+File upload error
+Prediction completed
+Processing in progress
+
+Use toast notifications.
+
+Display loading spinners during processing.
+
+------------------------------------------------
+ERROR HANDLING
+------------------------------------------------
+
+Handle:
+
+Invalid file format
+Missing dataset columns
+API errors
+Network failures
+
+Show clear error messages.
+
+------------------------------------------------
+SECURITY
+------------------------------------------------
+
+Validate uploaded files.
+
+Only allow CSV and Excel.
+
+Reject invalid or malicious files.
+
+------------------------------------------------
+UI DESIGN
+------------------------------------------------
+
+Use TailwindCSS.
+
+Clean modern layout.
+
+Color coding:
+
+Critical → Red
+Low Risk → Green
+Neutral → Blue
+
+Layout:
+
+Navbar
+Sidebar
+Dashboard content area
+Container table
+
+------------------------------------------------
+PERFORMANCE
+------------------------------------------------
+
+Dashboard should load within 2 seconds.
+
+Table must support large datasets.
+
+Use pagination and efficient rendering.
+
+------------------------------------------------
+CODE QUALITY
+------------------------------------------------
+
+Use modular React components.
+
+Avoid large monolithic files.
+
+Use clear naming conventions.
+
+Add comments where necessary.
+
+Avoid hardcoded values.
+
+------------------------------------------------
+END OF RULES
+------------------------------------------------
